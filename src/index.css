@@ -1,0 +1,546 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 180 100% 95%;
+    --card: 0 0% 7%;
+    --card-foreground: 180 100% 95%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 180 100% 95%;
+    --primary: 183 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 270 100% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 183 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 183 30% 18%;
+    --input: 0 0% 14%;
+    --ring: 183 100% 50%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 183 100% 50%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 180 100% 95%;
+    --sidebar-border: 183 30% 18%;
+    --sidebar-ring: 183 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Holographic mesh gradient background */
+.holo-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, hsl(270 100% 65% / 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, hsl(183 100% 50% / 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, hsl(220 100% 60% / 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 40%, hsl(270 100% 50% / 0.03) 0%, transparent 40%),
+    hsl(0 0% 4%);
+}
+
+/* Glass card */
+.glass-card {
+  background: hsl(0 0% 100% / 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(183 100% 50% / 0.12);
+  box-shadow: 0 0 20px hsl(183 100% 50% / 0.05), inset 0 0 20px hsl(0 0% 100% / 0.02);
+}
+
+.glass-card:hover {
+  border-color: hsl(183 100% 50% / 0.3);
+  box-shadow: 0 0 30px hsl(183 100% 50% / 0.1), inset 0 0 20px hsl(0 0% 100% / 0.03);
+}
+
+/* Holographic panel — elevated floating panel effect */
+.holo-panel {
+  background: hsl(0 0% 100% / 0.02);
+  backdrop-filter: blur(16px);
+  border: 1px solid hsl(183 100% 50% / 0.1);
+  box-shadow:
+    0 4px 30px hsl(183 100% 50% / 0.06),
+    0 1px 0 hsl(183 100% 50% / 0.08) inset,
+    0 0 60px hsl(270 100% 65% / 0.03);
+}
+
+.holo-panel:hover {
+  border-color: hsl(183 100% 50% / 0.25);
+  box-shadow:
+    0 8px 40px hsl(183 100% 50% / 0.1),
+    0 1px 0 hsl(183 100% 50% / 0.12) inset,
+    0 0 80px hsl(270 100% 65% / 0.05);
+}
+
+/* Neon glow — very subtle so glitch dominates */
+.neon-glow {
+  text-shadow: 0 0 2px hsl(183 100% 50% / 0.15), 0 0 6px hsl(183 100% 50% / 0.08);
+}
+
+.neon-glow-box {
+  box-shadow: 0 0 8px hsl(183 100% 50% / 0.3), 0 0 20px hsl(183 100% 50% / 0.1);
+}
+
+/* ===== SCANLINE GLITCH (Primary) ===== */
+/* Horizontal slice displacement — 200ms burst, used every 6-10s via JS */
+@keyframes scanline-slice {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+    text-shadow: 0 0 1px hsl(183 100% 50% / 0.1);
+  }
+  12% {
+    clip-path: inset(15% 0 65% 0);
+    transform: translateX(-3px);
+    text-shadow: -2px 0 hsl(0 100% 60% / 0.5), 2px 0 hsl(120 100% 60% / 0.5);
+  }
+  25% {
+    clip-path: inset(45% 0 30% 0);
+    transform: translateX(4px);
+    text-shadow: 3px 0 hsl(0 100% 60% / 0.4), -3px 0 hsl(120 100% 60% / 0.4);
+  }
+  37% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translateX(-2px);
+    text-shadow: -1px 0 hsl(0 100% 60% / 0.6), 1px 0 hsl(120 100% 60% / 0.6);
+  }
+  50% {
+    clip-path: inset(5% 0 85% 0);
+    transform: translateX(2px);
+    text-shadow: 2px 0 hsl(0 100% 60% / 0.3), -2px 0 hsl(120 100% 60% / 0.3);
+  }
+  62% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+    text-shadow: 0 0 1px hsl(183 100% 50% / 0.1);
+  }
+}
+.scanline-glitch {
+  animation: scanline-slice 0.2s ease-out forwards;
+}
+/* Idle scanline — runs every ~8s with only a brief 200ms active window */
+.scanline-glitch-idle {
+  animation: scanline-slice 8s step-end infinite;
+}
+
+/* ===== DIGITAL FRAGMENT GLITCH (Secondary) ===== */
+/* Applied via JS by swapping text to corrupted chars for 80-120ms */
+@keyframes fragment-flash {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  30% {
+    opacity: 0.85;
+    filter: brightness(1.4);
+    text-shadow: 0 0 4px hsl(183 100% 50% / 0.3);
+  }
+  60% {
+    opacity: 0.9;
+    filter: brightness(0.7);
+  }
+}
+.fragment-glitch {
+  animation: fragment-flash 0.1s ease-out forwards;
+  letter-spacing: 0.05em;
+}
+
+/* Section title hover — subtle scanline hint */
+.chromatic-glitch-hover {
+  transition: text-shadow 0.2s, transform 0.2s;
+}
+.chromatic-glitch-hover:hover {
+  text-shadow:
+    -1px 0 hsl(0 100% 60% / 0.2),
+    1px 0 hsl(120 100% 60% / 0.2),
+    0 0 2px hsl(183 100% 50% / 0.15);
+}
+
+/* Legacy glitch kept for non-chromatic uses */
+@keyframes glitch {
+  0%, 90%, 100% { opacity: 1; transform: translate(0); }
+  91% { opacity: 0.8; transform: translate(-2px, 1px); }
+  93% { opacity: 0.6; transform: translate(2px, -1px); }
+  95% { opacity: 0.9; transform: translate(-1px, -1px); }
+  97% { opacity: 0.7; transform: translate(1px, 2px); }
+}
+.animate-glitch {
+  animation: glitch 3s infinite;
+}
+
+/* Flicker */
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.4; }
+  97% { opacity: 0.9; }
+  98% { opacity: 0.3; }
+}
+.animate-flicker {
+  animation: flicker 4s infinite;
+}
+
+/* Wireframe sphere rotation */
+@keyframes sphere-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-sphere {
+  animation: sphere-rotate 25s linear infinite;
+}
+
+/* Holographic loader rotation */
+@keyframes holo-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-holo-spin {
+  animation: holo-spin 4s linear infinite;
+}
+
+@keyframes holo-spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+.animate-holo-spin-reverse {
+  animation: holo-spin-reverse 8s linear infinite;
+}
+
+/* Intense glitch for hover */
+@keyframes glitch-intense {
+  0%, 85%, 100% { opacity: 1; transform: translate(0) skewX(0); }
+  86% { opacity: 0.7; transform: translate(-4px, 2px) skewX(-2deg); }
+  88% { opacity: 0.5; transform: translate(4px, -2px) skewX(2deg); }
+  90% { opacity: 0.8; transform: translate(-2px, -2px) skewX(-1deg); }
+  92% { opacity: 0.6; transform: translate(3px, 3px) skewX(1deg); }
+  94% { opacity: 0.9; transform: translate(-1px, 1px); }
+  96% { opacity: 0.4; transform: translate(2px, -3px) skewX(-2deg); }
+}
+.animate-glitch-intense {
+  animation: glitch-intense 1.5s infinite;
+}
+
+/* Scanline sweep */
+@keyframes scanline-sweep {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+.animate-scanline-sweep {
+  animation: scanline-sweep 4s linear infinite;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* Tick animation for countdown digits */
+@keyframes tick {
+  0%, 90%, 100% { transform: translateY(0); }
+  95% { transform: translateY(-1px); }
+}
+
+/* Pulse ring for loader */
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+/* Bounce arrow */
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+.animate-bounce-down {
+  animation: bounce-down 2s ease-in-out infinite;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Morph shape */
+@keyframes morph {
+  0%, 100% { border-radius: 12px; }
+  25% { border-radius: 40% 12px 40% 12px; }
+  50% { border-radius: 12px 30% 12px 30%; }
+  75% { border-radius: 30% 12px 30% 12px; }
+}
+.animate-morph {
+  animation: morph 6s ease-in-out infinite;
+}
+
+/* Spin slow */
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+/* Progress bar shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+/* Floating code symbols */
+@keyframes float-symbol {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.07; }
+  25% { transform: translateY(-20px) rotate(5deg); opacity: 0.12; }
+  50% { transform: translateY(-10px) rotate(-3deg); opacity: 0.05; }
+  75% { transform: translateY(-30px) rotate(3deg); opacity: 0.1; }
+}
+.animate-float-symbol {
+  animation: float-symbol 10s ease-in-out infinite;
+}
+
+/* Floating skill cards */
+@keyframes float-card {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-8px); }
+}
+
+
+/* Confetti */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+}
+
+/* Glitch text effect with pseudo-elements */
+@keyframes glitch-text {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(40% 0 20% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(60% 0 10% 0); transform: translate(-1px, 1px); }
+  80% { clip-path: inset(10% 0 80% 0); transform: translate(1px, -1px); }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(0 0% 4%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(183 100% 50% / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(183 100% 50% / 0.5);
+}
+
+/* 3D tilt card */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tilt-card:hover {
+  transform: perspective(800px) rotateY(5deg) rotateX(-3deg) scale(1.03);
+}
+
+/* Countdown digit style */
+.countdown-digit {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+/* === Section-specific fun cursors === */
+/* Each SVG has a dark outline layer behind the cyan stroke for contrast */
+
+/* Hero — code bracket */
+.cursor-hero, .cursor-hero * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpolyline points='16 18 22 12 16 6' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='8 6 2 12 8 18' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='16 18 22 12 16 6' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='8 6 2 12 8 18' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+
+/* About — user */
+.cursor-user, .cursor-user * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Ccircle cx='12' cy='8' r='5' fill='none' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='8' r='5' fill='none' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+
+/* Stack — neon crosshair */
+.cursor-target, .cursor-target * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cline x1='12' y1='2' x2='12' y2='8' stroke='%23000' stroke-width='4'/%3E%3Cline x1='12' y1='16' x2='12' y2='22' stroke='%23000' stroke-width='4'/%3E%3Cline x1='2' y1='12' x2='8' y2='12' stroke='%23000' stroke-width='4'/%3E%3Cline x1='16' y1='12' x2='22' y2='12' stroke='%23000' stroke-width='4'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%23000'/%3E%3Cline x1='12' y1='2' x2='12' y2='8' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Cline x1='12' y1='16' x2='12' y2='22' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Cline x1='2' y1='12' x2='8' y2='12' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Cline x1='16' y1='12' x2='22' y2='12' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%2300e5ff'/%3E%3C/svg%3E") 14 14, crosshair !important;
+}
+
+/* Playground — wrench */
+.cursor-lab, .cursor-lab * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 6 6, auto !important;
+}
+
+/* Builds — hammer */
+.cursor-hammer, .cursor-hammer * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m18 15 4-4' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m18 15 4-4' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 6 6, auto !important;
+}
+
+/* Play — gamepad */
+.cursor-gamepad, .cursor-gamepad * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='6' x2='10' y1='12' y2='12' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='8' x2='8' y1='10' y2='14' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='6' x2='10' y1='12' y2='12' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='8' x2='8' y1='10' y2='14' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='13' r='1' fill='%2300e5ff'/%3E%3Ccircle cx='18' cy='11' r='1' fill='%2300e5ff'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+
+/* Thoughts — quill pen */
+.cursor-pen, .cursor-pen * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='m12 19 7-7 3 3-7 7-3-3z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m12 19 7-7 3 3-7 7-3-3z' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='11' r='2' fill='none' stroke='%2300e5ff' stroke-width='1.5'/%3E%3C/svg%3E") 4 24, auto !important;
+}
+
+/* Picks/Recs — sparkles */
+.cursor-sparkle, .cursor-sparkle * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpath d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='5' y1='3' x2='5' y2='7' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='19' y1='17' x2='19' y2='21' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='3' y1='5' x2='7' y2='5' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='17' y1='19' x2='21' y2='19' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+
+/* Contact — mail */
+.cursor-mail, .cursor-mail * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Crect width='20' height='16' x='2' y='4' rx='2' fill='none' stroke='%23000' stroke-width='4'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7' fill='none' stroke='%23000' stroke-width='4'/%3E%3Crect width='20' height='16' x='2' y='4' rx='2' fill='none' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7' fill='none' stroke='%2300e5ff' stroke-width='1.5'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+
+/* Override: restore text cursor on form inputs */
+input[type="text"], input[type="email"], textarea {
+  cursor: text !important;
+}
+
+button, [type="submit"] {
+  cursor: pointer !important;
+}
+
+/* Console — terminal */
+.cursor-terminal, .cursor-terminal * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-2 -2 28 28'%3E%3Cpolyline points='4 17 10 11 4 5' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='12' x2='20' y1='19' y2='19' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpolyline points='4 17 10 11 4 5' fill='none' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='12' x2='20' y1='19' y2='19' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 6 14, auto !important;
+}
+
+/* Fluid stroke text */
+@keyframes fluid-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fluid-sheen {
+  0% { left: -40%; }
+  100% { left: 140%; }
+}
+
+.fluid-stroke-text {
+  --highlight-x: 50%;
+  background: linear-gradient(
+    90deg,
+    #00F5FF 0%,
+    #00D9FF 20%,
+    #7B61FF 45%,
+    #00D9FF 65%,
+    #00F5FF 80%,
+    #7B61FF 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fluid-flow 10s ease-in-out infinite;
+  position: relative;
+  filter: drop-shadow(0 0 6px rgba(0, 245, 255, 0.12));
+}
+
+/* Cursor-following highlight */
+.fluid-stroke-text::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: var(--highlight-x);
+  width: 15%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 245, 255, 0.18) 0%,
+    rgba(0, 245, 255, 0.08) 40%,
+    transparent 70%
+  );
+  transition: left 0.15s ease-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Seamless looping sheen */
+@keyframes sheen-loop {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(400%); }
+  100% { transform: translateX(-100%); }
+}
+
+.fluid-stroke-text::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(0, 245, 255, 0.08) 35%,
+    rgba(0, 245, 255, 0.15) 50%,
+    rgba(0, 245, 255, 0.08) 65%,
+    transparent 100%
+  );
+  animation: sheen-loop 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Magnetic hover for glass cards */
+.glass-card {
+  transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+}
+
+/* Button hover scale */
+button, [role="button"], a.inline-flex {
+  transition: transform 0.15s ease-out;
+}
+button:hover, [role="button"]:hover, a.inline-flex:hover {
+  transform: scale(1.04);
+}
+
+/* Easter egg glitch transition */
+@keyframes easter-glitch {
+  0% { opacity: 0; transform: scaleY(1); }
+  20% { opacity: 1; transform: scaleY(1.02) translateX(-2px); background: hsl(183 100% 50% / 0.1); }
+  40% { transform: scaleY(0.98) translateX(3px); background: hsl(270 100% 65% / 0.08); }
+  60% { transform: scaleY(1.01) translateX(-1px); background: hsl(183 100% 50% / 0.06); }
+  80% { opacity: 0.5; transform: scaleY(1); }
+  100% { opacity: 0; }
+}
